@@ -55,6 +55,11 @@
   .foot { color: var(--cream); font-size: 14px; opacity: .85; line-height: 1.45; margin: 18px 10px 14px; }
   .from { font-family:"Lilita One",system-ui,sans-serif; color: var(--cream); font-size: 22px; margin: 6px 0 18px; }
   .mark { width: 150px; height:auto; }
+  .links { display:flex; gap: 12px; justify-content:center; margin: 4px 0 22px; }
+  .pill { display:flex; align-items:center; gap: 8px; min-height: 44px; padding: 10px 16px; border-radius: 999px;
+          background: rgba(248,245,238,.14); border: 2px solid rgba(248,245,238,.5); color: var(--cream);
+          font-weight: 700; font-size: 15px; text-decoration:none; }
+  .pill svg { width: 20px; height: 20px; flex:none; }
   .hide { display:none; }
   .oops { background: var(--cream); border-radius: 18px; padding: 16px; margin-top: 18px; }
 </style>
@@ -75,7 +80,14 @@
 
   <p class="foot">Unwrap each one on your iPhone. It waits in Skurrio until your crew is ready.</p>
   <p class="from" id="from"></p>
-  <img class="mark" src="img/skurrio-wordmark-cream.png" alt="Skurrio">
+  <div class="links">
+    <a class="pill" href="https://www.instagram.com/skurrio" aria-label="Follow Skurrio on Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>
+      Follow @skurrio
+    </a>
+    <a class="pill" href="https://www.skurrio.com">skurrio.com</a>
+  </div>
+  <a href="https://www.skurrio.com"><img class="mark" src="img/skurrio-wordmark-cream.png" alt="Skurrio website"></a>
 </main>
 <script>
 (function () {
@@ -84,7 +96,11 @@
   var clean = function (s, max) { return (s || "").replace(/[^\p{L}\p{N} ',\-&.]/gu, "").trim().slice(0, max); };
   var to = clean(p.get("to"), 40), from = clean(p.get("from"), 40);
   if (to) document.getElementById("to").textContent = "For " + to;
-  if (from) document.getElementById("from").textContent = "Merry everything, from " + from;
+  if (from) {
+    var fr = document.getElementById("from");
+    fr.appendChild(document.createTextNode("Merry everything,")); fr.appendChild(document.createElement("br"));
+    fr.appendChild(document.createTextNode("from " + from));
+  }
   var games = [
     ["hc", "Hometown Classic", "Out on the town", "#B6D957"],
     ["hl", "Holiday Lights", "Best after dark", "#14253A"],

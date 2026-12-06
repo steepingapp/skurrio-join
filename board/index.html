@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Spin the mission board · Skurrio</title>
+<meta name="description" content="Spin Skoot's mission board and land on a made-up Skurrio mission. The real ones stay a surprise.">
+<meta property="og:title" content="Spin Skoot's mission board">
+<meta property="og:description" content="Tap, flip, land on a mission. The real ones stay a surprise.">
+<meta property="og:image" content="https://join.skurrio.com/img/chaos/hidden-zoo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#14253A;--navy2:#0E1B2B;--cream:#F8F5EE;--coral:#F26B5B;--coralD:#C9503F;--lime:#B6D957;--limeD:#8FB33A;--blue:#1E5A8A;--gold:#F5C243}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--navy);color:var(--cream);font-family:"DM Sans",system-ui,sans-serif;min-height:100%}
+body{display:flex;flex-direction:column;align-items:center;padding:28px 16px 40px;overflow-x:hidden}
+a{color:inherit}
+.top{width:100%;max-width:620px;display:flex;justify-content:space-between;align-items:center}
+.top img{height:34px}
+.top a.back{font-weight:700;font-size:15px;text-decoration:none;opacity:.85}
+h1{font-family:"Lilita One",system-ui,sans-serif;font-weight:400;font-size:clamp(38px,9vw,58px);line-height:1;text-align:center;margin-top:28px;color:var(--cream)}
+h1 span{color:var(--lime)}
+.sub{font-size:18px;text-align:center;margin-top:10px;opacity:.85;max-width:440px;text-wrap:balance}
+
+/* The board */
+.board{margin-top:26px;background:var(--navy2);border-radius:22px;padding:18px 14px 16px;box-shadow:0 10px 0 #091320, inset 0 0 0 3px rgba(248,245,238,.06);width:100%;max-width:620px}
+.row{display:flex;gap:4px;justify-content:center}
+.row+.row{margin-top:10px}
+.lbl{font-size:12px;font-weight:700;letter-spacing:2px;opacity:.55;text-align:center;margin:12px 0 6px}
+.lbl:first-child{margin-top:0}
+.tile{position:relative;width:calc((100% - 13*4px)/14);max-width:38px;aspect-ratio:3/4.2;perspective:300px}
+.tile .face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#1D3048;border-radius:5px;
+  font-family:"Lilita One",system-ui,sans-serif;font-size:clamp(15px,4.6vw,26px);color:var(--cream);overflow:hidden}
+.tile .face::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:rgba(0,0,0,.45)}
+.tile.flip .face{animation:flap .07s linear}
+@keyframes flap{0%{transform:rotateX(0)}50%{transform:rotateX(-80deg)}100%{transform:rotateX(0)}}
+.tile.lit .face{color:var(--gold)}
+.row.small .tile{max-width:32px}
+.row.small .face{font-size:clamp(13px,3.8vw,21px)}
+
+/* Spin button */
+.spin{margin-top:26px;font-family:"Lilita One",system-ui,sans-serif;font-size:26px;color:var(--navy);background:var(--lime);border:0;border-radius:20px;
+  padding:16px 34px;cursor:pointer;box-shadow:0 6px 0 var(--limeD);transition:transform .1s}
+.spin:active{transform:translateY(4px);box-shadow:0 2px 0 var(--limeD)}
+.spin[disabled]{opacity:.6;cursor:default}
+.sound{margin-top:12px;background:none;border:0;color:var(--cream);font:700 14px "DM Sans",sans-serif;opacity:.75;cursor:pointer;min-height:44px;padding:0 10px}
+
+/* The mission card */
+.card{position:relative;margin-top:26px;width:100%;max-width:620px;border-radius:24px;padding:24px 24px 28px;color:var(--navy);
+  background:var(--cream);transform:translateY(30px);opacity:0;transition:transform .45s cubic-bezier(.2,1.4,.4,1),opacity .3s;min-height:220px}
+.card.show{transform:none;opacity:1}
+.card .meta{display:flex;justify-content:space-between;align-items:center}
+.tag{font:700 13px "DM Sans",sans-serif;letter-spacing:1.8px;background:var(--navy);color:var(--cream);border-radius:12px;padding:6px 12px}
+.pts{font-family:"Lilita One",system-ui,sans-serif;font-size:28px}
+.card h2{font-family:"Lilita One",system-ui,sans-serif;font-weight:400;font-size:40px;line-height:1;margin-top:14px}
+.card p.prompt{font-size:19px;line-height:1.4;margin-top:10px;max-width:420px;text-wrap:pretty}
+.counts{text-wrap:balance;margin-top:16px;background:var(--navy);color:var(--cream);border-radius:16px;padding:12px 16px;max-width:360px;font-size:16px;line-height:1.35}
+.counts b{display:block;font-size:12px;letter-spacing:1.6px;color:var(--lime);margin-bottom:3px}
+.card .skoot{position:absolute;right:-6px;bottom:-8px;height:150px;pointer-events:none}
+.shh{margin-top:20px;display:flex;align-items:center;gap:12px;max-width:620px;width:100%}
+.shh .bubble{text-wrap:balance;background:var(--coral);color:#fff;border-radius:16px;padding:12px 16px;font-weight:700;font-size:16px;line-height:1.35}
+.cta{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.cta a{display:inline-block;text-decoration:none;font-family:"Lilita One",system-ui,sans-serif;font-size:20px;border-radius:16px;padding:14px 24px}
+.cta a.get{background:var(--cream);color:var(--navy);box-shadow:0 5px 0 rgba(0,0,0,.3)}
+.cta a.site{border:2px solid rgba(248,245,238,.5);color:var(--cream)}
+.foot{text-wrap:balance;margin-top:28px;font-size:13px;opacity:.6;text-align:center;max-width:420px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:420px){.card h2{font-size:34px}.card .skoot{height:120px}.card p.prompt{font-size:17px;max-width:260px}.counts{max-width:240px;font-size:15px}}
+@media (prefers-reduced-motion:reduce){.tile.flip .face{animation:none}.card{transition:opacity .2s;transform:none}}
+</style>
+</head>
+<body>
+<div class="top">
+  <a href="https://www.skurrio.com" aria-label="Skurrio.com"><img src="/img/skurrio-wordmark-cream.png" alt="Skurrio"></a>
+  <a class="back" href="https://www.skurrio.com">Skurrio.com</a>
+</div>
+
+<h1>Spin the <span>mission&nbsp;board.</span></h1>
+<p class="sub">Tap the button. The board flips. Skoot hands you a mission.</p>
+
+<div class="board" aria-hidden="true">
+  <div class="lbl">MISSION</div>
+  <div class="row" id="r1"></div>
+  <div class="lbl">PROOF · POINTS</div>
+  <div class="row small" id="r2"></div>
+</div>
+
+<button class="spin" id="spin">Spin the board</button>
+<button class="sound" id="sound" aria-pressed="true">Sound: on</button>
+
+<div class="card" id="card" aria-live="polite">
+  <div class="meta"><span class="tag" id="tag">PHOTO</span><span class="pts" id="pts">300 pts</span></div>
+  <h2 id="title">Hidden Zoo</h2>
+  <p class="prompt" id="prompt"></p>
+  <div class="counts"><b id="cl">WHAT COUNTS</b><span id="counts"></span></div>
+  <img class="skoot" src="/img/skoot-sneaky.png" alt="">
+</div>
+
+<div class="shh">
+  <img src="/img/skoot-proud.png" alt="" style="height:64px">
+  <div class="bubble">Shh. None of these are in a real game. The real ones stay a surprise.</div>
+</div>
+
+<div class="cta">
+  <a class="get" href="https://apps.apple.com/app/apple-store/id6829828823?pt=129649472&amp;mt=8&amp;ct=mission-board">Get Skurrio</a>
+  <a class="site" href="https://www.skurrio.com">See how it works</a>
+</div>
+<p class="foot">Done-for-you scavenger hunts for any town, or right at home. One game covers up to 12 teams.</p>
+<p class="sr" id="live" aria-live="assertive"></p>
+
+<script>
+const M=[
+ {t:"Hidden Zoo",k:"PHOTO",p:300,q:"Find an animal hiding inside a word on a sign, like the CARP in CARPET or the RAT in PIRATE.",c:"An animal of 3+ letters inside a longer word"},
+ {t:"Double Trouble",k:"PHOTO",p:250,q:"Find a word on a sign with two sets of double letters, like COFFEE or BALLOON.",c:"Two different double letters in one word"},
+ {t:"Odd Couple",k:"PHOTO",p:300,q:"Two signs side by side that disagree, like NO PARKING right next to PARKING.",c:"Both signs in one photo, saying opposite things"},
+ {t:"Flip Side",k:"VIDEO",p:400,q:"Stack 5 coins on the back of your hand. Flip them up and catch all 5 in the same hand.",c:"Start over if a coin drops, or your other hand helps",cl:"START OVER IF"},
+ {t:"Sock It To Me",k:"VIDEO",p:350,q:"Mix up 4 pairs of socks. One teammate, eyes closed, pairs them all by feel.",c:"4 right pairs, eyes closed the whole time"},
+ {t:"Knot Today",k:"VIDEO",p:350,q:"Tie a knot in a scarf without letting go of either end. It can be done.",c:"Hands never leave the ends, and a real knot"},
+ {t:"No E Zone",k:"PHOTO",p:300,q:"Find a sign with at least 4 words and not one letter E anywhere on it.",c:"4 or more words, zero Es, all readable"},
+ {t:"Zip It",k:"VIDEO",p:350,q:"Put on a jacket and zip it all the way up, using one hand only.",c:"One hand the whole time, zipped to the top"},
+ {t:"Countdown",k:"PHOTO",p:300,q:"Find 3, 2 and 1 on one sign, in that order from left to right.",c:"All three numbers on the same sign, in order"},
+ {t:"Same Same",k:"PHOTO",p:250,q:"Two businesses side by side whose names start with the same letter.",c:"Both names readable in one photo"},
+ {t:"Bottle Flip",k:"VIDEO",p:400,q:"Land a water bottle flip upright, 3 times in a row.",c:"Start over if it falls or tips over",cl:"START OVER IF"},
+ {t:"Two Tongues",k:"PHOTO",p:300,q:"Find a sign with the same word written in two languages.",c:"Both words on one sign, meaning the same thing"}
+];
+const W1=14, W2=12, CH="ABCDEFGHIJKLMNOPRSTUVWXYZ0123456789";
+const r1=document.getElementById('r1'), r2=document.getElementById('r2');
+function tiles(row,n){for(let i=0;i<n;i++){const d=document.createElement('div');d.className='tile';d.innerHTML='<div class="face"></div>';row.appendChild(d)}}
+tiles(r1,W1);tiles(r2,W2);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function pad(s,n){s=s.toUpperCase();const l=Math.floor((n-s.length)/2);return (' '.repeat(Math.max(0,l))+s).padEnd(n).slice(0,n)}
+function set(row,text,lit){[...row.children].forEach((t,i)=>{t.querySelector('.face').textContent=text[i]===' '?'':text[i];t.classList.toggle('lit',!!lit&&text[i]!==' ')})}
+set(r1,pad("SKURRIO",W1));set(r2,pad("TAP SPIN",W2));
+
+// Sound: flap clicks are made on the fly; the music is Sneaky Capers.
+let soundOn=true, ctx=null; const music=new Audio('sneaky-capers.m4a'); music.preload='auto';
+function click(){if(!soundOn)return;try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();const b=ctx.createBuffer(1,ctx.sampleRate*0.012,ctx.sampleRate);const d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);const s=ctx.createBufferSource();const g=ctx.createGain();g.gain.value=0.18;s.buffer=b;s.connect(g).connect(ctx.destination);s.start()}catch(e){}}
+document.getElementById('sound').onclick=e=>{soundOn=!soundOn;e.currentTarget.setAttribute('aria-pressed',soundOn);e.currentTarget.textContent='Sound: '+(soundOn?'on':'off');if(!soundOn)music.pause()};
+
+let last=-1, spins=0;
+function roll(row,target,steps){return new Promise(res=>{const n=row.children.length;let k=0;const tick=()=>{k++;const txt=[...target].map((ch,i)=>{if(k>steps+i)return ch;return ch===' '&&k>steps?' ':CH[Math.floor(Math.random()*CH.length)]}).join('');set(row,txt);[...row.children].forEach(t=>{t.classList.remove('flip');void t.offsetWidth;t.classList.add('flip')});if(k%2===0)click();if(k<steps+n)setTimeout(tick,55);else{set(row,target,true);res()}};tick()})}
+document.getElementById('spin').onclick=async e=>{
+  const btn=e.currentTarget;btn.disabled=true;spins++;
+  let i;do{i=Math.floor(Math.random()*M.length)}while(i===last);last=i;const m=M[i];
+  const card=document.getElementById('card');card.classList.remove('show');
+  if(soundOn){try{music.currentTime=0;music.volume=0.8;music.play()}catch(e){}}
+  if(still){set(r1,pad(m.t,W1),true);set(r2,pad(m.k+' '+m.p,W2),true)}
+  else{await Promise.all([roll(r1,pad(m.t,W1),8),roll(r2,pad(m.k+' '+m.p,W2),12)])}
+  document.getElementById('tag').textContent=m.k;document.getElementById('pts').textContent=m.p+' pts';
+  document.getElementById('title').textContent=m.t;document.getElementById('prompt').textContent=m.q;
+  document.getElementById('cl').textContent=m.cl||'WHAT COUNTS';document.getElementById('counts').textContent=m.c;
+  card.classList.add('show');
+  document.getElementById('live').textContent=m.t+'. '+m.k.toLowerCase()+', '+m.p+' points. '+m.q;
+  btn.textContent='Spin again';btn.disabled=false;
+};
+</script>
+</body>
+</html>

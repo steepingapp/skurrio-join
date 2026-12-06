@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-itunes-app" content="app-id=6829828823">
+<meta name="robots" content="noindex">
+<title>You've got game nights!</title>
+<meta property="og:title" content="You've got game nights!">
+<meta property="og:description" content="A Skurrio gift. Tap to unwrap.">
+<meta property="og:image" content="https://join.skurrio.com/img/gift-preview.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --cream:#F8F5EE; --navy:#14253A; --blue:#1E5A8A; --blue-dk:#174A72; --coral:#F26B5B;
+          --lime:#B6D957; --gold:#F5C243; --edge:#C8C4BA; }
+  * { box-sizing: border-box; }
+  html { background: var(--blue-dk); }
+  body { margin:0; min-height:100vh; color:var(--navy); font-family:"DM Sans",system-ui,sans-serif;
+         background: radial-gradient(120% 80% at 50% 30%, #2C70A4 0%, var(--blue-dk) 80%);
+         padding: max(20px, env(safe-area-inset-top)) 16px 40px; }
+  main { max-width: 440px; margin: 0 auto; text-align: center; }
+  .to { color: var(--lime); font-family:"Lilita One",system-ui,sans-serif; font-size: 22px; margin: 8px 0 0; min-height: 26px; }
+  h1 { font-family:"Lilita One",system-ui,sans-serif; font-weight:400; color:var(--cream); font-size: 46px;
+       line-height: 1.02; margin: 4px 0 6px; text-shadow: 0 5px 0 rgba(10,22,36,.45); transform: rotate(-1.5deg); }
+  .skoot { width: 170px; height:auto; margin: 2px auto -6px; display:block; transform: rotate(4deg);
+           animation: bob 2.6s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: rotate(4deg) translateY(-6px); } }
+  @media (prefers-reduced-motion: reduce) { .skoot { animation: none; } }
+  .lead { color: var(--cream); font-size: 17px; line-height: 1.4; margin: 10px 8px 16px; }
+  .btn { display:block; width:100%; padding: 15px 16px 13px; border-radius: 18px; font-family:"Lilita One",system-ui,sans-serif;
+         font-size: 21px; text-decoration:none; text-align:center; }
+  .get { background: var(--cream); color: var(--blue); box-shadow: 0 6px 0 var(--edge); margin: 0 0 22px; }
+  .step { color: var(--gold); font-weight: 700; font-size: 13px; letter-spacing: 1.6px; text-align: left; margin: 0 4px 8px; }
+  .card { display:flex; align-items:center; gap: 12px; background: var(--cream); border-radius: 22px; padding: 14px 14px 14px 0;
+          margin: 0 0 14px; box-shadow: 0 7px 0 var(--edge); text-align:left; overflow:hidden; }
+  .card:nth-child(odd) { transform: rotate(-.6deg); } .card:nth-child(even) { transform: rotate(.6deg); }
+  .stripe { width: 14px; align-self: stretch; margin: -14px 0; flex: none; }
+  .info { flex: 1; min-width: 0; }
+  .name { font-family:"Lilita One",system-ui,sans-serif; font-size: 22px; line-height: 1.1; }
+  .sub { font-size: 14px; color: rgba(20,37,58,.65); margin-top: 2px; }
+  .unwrap { flex:none; background: var(--blue); color: #fff; font-family:"Lilita One",system-ui,sans-serif; font-size: 17px;
+            text-decoration:none; border-radius: 14px; padding: 11px 14px 9px; box-shadow: 0 4px 0 #0F3557; min-height: 44px;
+            display:flex; align-items:center; }
+  .unwrap:active { transform: translateY(3px); box-shadow: 0 1px 0 #0F3557; }
+  .done { background: var(--lime); color: var(--navy); box-shadow: 0 4px 0 #8FB33A; }
+  .done::before { content:""; width: 14px; height: 8px; border-left: 3px solid var(--navy); border-bottom: 3px solid var(--navy);
+                  transform: rotate(-45deg) translateY(-2px); margin-right: 8px; }
+  .soon { flex:none; background: rgba(20,37,58,.1); color: rgba(20,37,58,.7); font-weight:700; font-size: 13px;
+          border-radius: 12px; padding: 9px 11px; }
+  .foot { color: var(--cream); font-size: 14px; opacity: .85; line-height: 1.45; margin: 18px 10px 14px; }
+  .from { font-family:"Lilita One",system-ui,sans-serif; color: var(--cream); font-size: 22px; margin: 6px 0 18px; }
+  .mark { width: 150px; height:auto; }
+  .hide { display:none; }
+  .oops { background: var(--cream); border-radius: 18px; padding: 16px; margin-top: 18px; }
+</style>
+</head>
+<body>
+<main>
+  <p class="to" id="to"></p>
+  <h1>You've got<br>game nights!</h1>
+  <img class="skoot" src="img/skoot-holiday.png" alt="">
+  <p class="lead">Each game covers your whole crew. Play it whenever you're all together.</p>
+
+  <p class="step">STEP 1</p>
+  <a class="btn get" href="https://apps.apple.com/app/id6829828823">Get Skurrio on the App Store</a>
+
+  <p class="step">STEP 2: TAP TO UNWRAP</p>
+  <div id="games"></div>
+  <div id="oops" class="oops hide">This gift link is missing its games. Ask whoever sent it to send it again.</div>
+
+  <p class="foot">Unwrap each one on your iPhone. It waits in Skurrio until your crew is ready.</p>
+  <p class="from" id="from"></p>
+  <img class="mark" src="img/skurrio-wordmark-cream.png" alt="Skurrio">
+</main>
+<script>
+(function () {
+  // Everything personal lives after the # in the link, so it never reaches a server and nothing is stored online.
+  var p = new URLSearchParams(location.hash.slice(1));
+  var clean = function (s, max) { return (s || "").replace(/[^\p{L}\p{N} '\-&.]/gu, "").trim().slice(0, max); };
+  var to = clean(p.get("to"), 40), from = clean(p.get("from"), 40);
+  if (to) document.getElementById("to").textContent = "For " + to;
+  if (from) document.getElementById("from").textContent = "Merry everything, from " + from;
+  var games = [
+    ["hc", "Hometown Classic", "Out on the town", "#B6D957"],
+    ["hl", "Holiday Lights", "Best after dark", "#14253A"],
+    ["ss", "Skoot's Showdown", "The rematch", "#F5C243"],
+    ["si", "Skoot Stays In", "Game night at home", "#F26B5B"],
+    ["gh", "The Great Acorn Heist", "Four locks, one vault", "#174A72"]
+  ];
+  var box = document.getElementById("games"), any = false;
+  games.forEach(function (g) {
+    var code = (p.get(g[0]) || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (!code && g[0] !== "gh") return;
+    var card = document.createElement("div"); card.className = "card";
+    var stripe = document.createElement("div"); stripe.className = "stripe"; stripe.style.background = g[3];
+    var info = document.createElement("div"); info.className = "info";
+    var n = document.createElement("div"); n.className = "name"; n.textContent = g[1];
+    var s = document.createElement("div"); s.className = "sub"; s.textContent = g[2];
+    info.appendChild(n); info.appendChild(s); card.appendChild(stripe); card.appendChild(info);
+    if (code) {
+      any = true;
+      var a = document.createElement("a"); a.className = "unwrap";
+      a.href = "https://apps.apple.com/redeem?ctx=offercodes&id=6829828823&code=" + code;
+      var key = "unwrapped-" + code, seen = false;
+      try { seen = localStorage.getItem(key) === "1"; } catch (e) {}
+      a.textContent = seen ? "Unwrapped" : "Unwrap";
+      if (seen) a.classList.add("done");
+      a.setAttribute("aria-label", "Unwrap " + g[1]);
+      a.addEventListener("click", function () {
+        try { localStorage.setItem(key, "1"); } catch (e) {}
+        setTimeout(function () { a.textContent = "Unwrapped"; a.classList.add("done"); }, 600);
+      });
+      card.appendChild(a);
+    } else {
+      var t = document.createElement("span"); t.className = "soon"; t.textContent = "Soon";
+      card.appendChild(t);
+    }
+    box.appendChild(card);
+  });
+  if (!any) document.getElementById("oops").classList.remove("hide");
+})();
+</script>
+</body>
+</html>

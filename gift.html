@@ -30,7 +30,11 @@
   .lead { color: var(--cream); font-size: 17px; line-height: 1.4; margin: 10px 8px 16px; }
   .btn { display:block; width:100%; padding: 15px 16px 13px; border-radius: 18px; font-family:"Lilita One",system-ui,sans-serif;
          font-size: 21px; text-decoration:none; text-align:center; }
-  .get { background: var(--cream); color: var(--blue); box-shadow: 0 6px 0 var(--edge); margin: 0 0 22px; }
+  .get { background: var(--lime); color: var(--navy); font-size: 24px; padding: 18px 16px 16px; box-shadow: 0 7px 0 #8FB33A;
+         margin: 0 0 24px; animation: nudge 3.2s ease-in-out 1.2s infinite; }
+  .get:active { transform: translateY(4px); box-shadow: 0 3px 0 #8FB33A; }
+  @keyframes nudge { 0%, 86%, 100% { transform: none; } 90% { transform: rotate(-1.5deg) scale(1.03); } 95% { transform: rotate(1.5deg) scale(1.03); } }
+  @media (prefers-reduced-motion: reduce) { .get { animation: none; } }
   .step { color: var(--gold); font-weight: 700; font-size: 13px; letter-spacing: 1.6px; text-align: left; margin: 0 4px 8px; }
   .card { display:flex; align-items:center; gap: 12px; background: var(--cream); border-radius: 22px; padding: 14px 14px 14px 0;
           margin: 0 0 14px; box-shadow: 0 7px 0 var(--edge); text-align:left; overflow:hidden; }

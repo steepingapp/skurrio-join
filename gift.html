@@ -77,7 +77,7 @@
 (function () {
   // Everything personal lives after the # in the link, so it never reaches a server and nothing is stored online.
   var p = new URLSearchParams(location.hash.slice(1));
-  var clean = function (s, max) { return (s || "").replace(/[^\p{L}\p{N} '\-&.]/gu, "").trim().slice(0, max); };
+  var clean = function (s, max) { return (s || "").replace(/[^\p{L}\p{N} ',\-&.]/gu, "").trim().slice(0, max); };
   var to = clean(p.get("to"), 40), from = clean(p.get("from"), 40);
   if (to) document.getElementById("to").textContent = "For " + to;
   if (from) document.getElementById("from").textContent = "Merry everything, from " + from;

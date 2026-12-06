@@ -54,7 +54,19 @@
   var params = new URLSearchParams(location.search);
   var raw = (params.get("code") || location.pathname.split("/").filter(Boolean).pop() || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
   var code = raw.length === 6 ? raw.slice(0, 3) + "-" + raw.slice(3) : "";
-  var app = code ? "skurrio://join?code=" + code : "skurrio://";
+  var gift = (params.get("gift") || "").toLowerCase();
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(gift)) gift = "";
+  if (gift) code = "";
+  var app = gift ? "skurrio://gift?id=" + gift : (code ? "skurrio://join?code=" + code : "skurrio://");
+  if (gift) {
+    document.title = "Your Skurrio gift";
+    document.getElementById("title").textContent = "You got a game!";
+    document.getElementById("lead").textContent = "Someone sent you a game of Skurrio. Open Skurrio to unwrap it, and it waits on your phone until your crew is ready.";
+    document.getElementById("open").textContent = "Open my gift";
+    document.querySelector("#get .muted").textContent = "Don't have Skurrio yet? Get it, then come back and tap this link again.";
+    document.querySelector("#soon p").innerHTML = "<strong>On Android?</strong> Gifts open in Skurrio on iPhone for now. Android is on its way.";
+    document.getElementById("smart").setAttribute("content", "app-id=6829828823, app-argument=" + app);
+  }
   if (code) {
     document.title = "Join a Skurrio game · " + code;
     document.getElementById("title").textContent = "You're invited!";
@@ -77,6 +89,7 @@
       "#Intent;scheme=skurrio;package=com.andreawilson.skurrio;S.browser_fallback_url=" + encodeURIComponent(fallback) + ";end";
     open.href = intent;
     // Straight into the app when it's installed; otherwise Android opens the fallback.
+    if (gift) open.classList.add("hide");
     if (code && !params.get("tried")) location.replace(intent);
   } else if (ios) {
     document.getElementById("play").classList.add("hide");

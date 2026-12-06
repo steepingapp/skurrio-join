@@ -47,6 +47,8 @@
   <p class="tag">Driving each other nuts.</p>
 </main>
 <script>
+// Gift links live on their own page now.
+if (/[?&]gift=/.test(location.search)) location.replace("/unwrap/" + location.search);
 (function () {
   // Switch to true once Skurrio is live on Google Play.
   var playLive = false;

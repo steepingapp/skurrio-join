@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-itunes-app" content="app-id=6829828823" id="smart">
+<meta name="robots" content="noindex">
+<title>You got a Skurrio gift</title>
+<meta property="og:title" content="You got a Skurrio gift">
+<meta property="og:description" content="One game for your whole crew. Tap to unwrap.">
+<meta property="og:image" content="https://join.skurrio.com/img/unwrap-preview.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --cream:#F8F5EE; --navy:#14253A; --blue:#1E5A8A; --blue-dk:#174A72; --coral:#F26B5B; --coral-dk:#C9503F;
+          --lime:#B6D957; --lime-dk:#8FB33A; --gold:#F5C243; --gold-dk:#C49628; }
+  * { box-sizing: border-box; }
+  html { background: var(--blue-dk); }
+  body { margin:0; min-height:100vh; min-height:100dvh; color:var(--cream); font-family:"DM Sans",system-ui,sans-serif;
+         background: radial-gradient(120% 80% at 50% 30%, #2C70A4 0%, var(--blue-dk) 80%);
+         display:flex; align-items:center; justify-content:center;
+         padding: max(24px, env(safe-area-inset-top)) 18px max(28px, env(safe-area-inset-bottom)); overflow-x:hidden; }
+  main { width:100%; max-width: 420px; text-align:center; }
+  .hide { display:none !important; }
+  .kicker { font-weight:700; font-size:13px; letter-spacing:2px; color:var(--gold); margin:0 0 6px; }
+  h1 { font-family:"Lilita One",system-ui,sans-serif; font-weight:400; font-size:50px; line-height:1; margin:0 0 14px;
+       text-shadow:0 5px 0 rgba(10,22,36,.45); transform:rotate(-2deg); }
+  .lead { font-size:17px; line-height:1.4; margin:0 6px 18px; text-wrap:balance; }
+  h1, .small { text-wrap:balance; }
+  .from { display:inline-block; font-family:"Lilita One",system-ui,sans-serif; font-size:21px; color:#fff; background:var(--coral);
+          border-radius:999px; padding:8px 20px 6px; box-shadow:0 5px 0 var(--coral-dk); transform:rotate(2deg); margin:0 0 6px; }
+
+  /* The present */
+  .stage { position:relative; height:250px; margin:8px auto 18px; width:300px; }
+  .box { position:absolute; left:50%; bottom:6px; width:176px; transform:translateX(-50%); cursor:pointer; border:0; background:none; padding:0; }
+  .box svg { width:100%; height:auto; display:block; overflow:visible; }
+  .box .wig { transform-origin:50% 100%; animation: wiggle 2.4s ease-in-out infinite; }
+  @keyframes wiggle { 0%,70%,100% { transform:rotate(0) } 74% { transform:rotate(-6deg) } 78% { transform:rotate(5deg) } 82% { transform:rotate(-4deg) } 86% { transform:rotate(2deg) } }
+  .sealed .box { left:34%; width:150px; }
+  .guard { position:absolute; right:-6px; bottom:0; width:178px; transform:rotate(3deg); animation: peek 3s ease-in-out infinite; }
+  @keyframes peek { 50% { transform:rotate(3deg) translateY(-5px) } }
+  .shadow { position:absolute; left:50%; bottom:0; width:200px; height:18px; transform:translateX(-50%); border-radius:50%; background:rgba(10,22,36,.35); filter:blur(3px); }
+  .sealed .shadow { left:40%; }
+
+  /* Countdown, flip-board style */
+  .clock { display:flex; justify-content:center; gap:8px; margin:0 0 18px; }
+  .unit { display:flex; flex-direction:column; align-items:center; gap:6px; }
+  .tile { position:relative; width:66px; height:62px; border-radius:12px; background:var(--navy); box-shadow:0 5px 0 #0A1624;
+          font-family:"Lilita One",system-ui,sans-serif; font-size:34px; line-height:62px; color:var(--lime); overflow:hidden; }
+  .tile::after { content:""; position:absolute; left:0; right:0; top:50%; height:2px; background:rgba(0,0,0,.45); }
+  .tile.flip { animation: flip .32s ease-out; }
+  @keyframes flip { 0% { transform:rotateX(70deg); filter:brightness(1.6) } 100% { transform:none } }
+  .unit span { font-weight:700; font-size:12px; letter-spacing:1.4px; text-transform:uppercase; }
+
+  .night { background:var(--cream); color:var(--navy); border-radius:18px; padding:12px 14px; margin:0 0 18px; box-shadow:0 6px 0 rgba(10,22,36,.35);
+           font-weight:700; font-size:16px; display:flex; align-items:center; justify-content:center; gap:10px; }
+  .night svg { flex:none; }
+
+  .btn { display:block; width:100%; padding:17px 16px 15px; border-radius:18px; font-family:"Lilita One",system-ui,sans-serif;
+         font-size:23px; text-decoration:none; text-align:center; }
+  .go { background:var(--lime); color:var(--navy); box-shadow:0 7px 0 var(--lime-dk); margin:0 0 14px; }
+  .go:active { transform:translateY(4px); box-shadow:0 3px 0 var(--lime-dk); }
+  .store { color:var(--cream); font-size:18px; border:2px solid rgba(248,245,238,.55); padding:13px 16px 11px; }
+  .small { font-size:14px; line-height:1.4; color:rgba(248,245,238,.85); margin:12px 6px 0; }
+  .foot { margin-top:22px; font-family:"Lilita One",system-ui,sans-serif; font-size:18px; }
+  .foot a { color:var(--lime); text-decoration:none; }
+
+  .tw { position:absolute; width:18px; height:18px; background:var(--gold);
+        clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%); animation: tw 1.8s ease-in-out infinite; }
+  @keyframes tw { 0%,100% { transform:scale(.4) rotate(0); opacity:.3 } 50% { transform:scale(1.1) rotate(45deg); opacity:1 } }
+  .sealed .tw { display:none; }
+  /* Tap the box: it jumps */
+  .box.hop .wig { animation: hop .5s ease-out; }
+  @keyframes hop { 30% { transform:translateY(-22px) rotate(-6deg) } 60% { transform:translateY(0) rotate(4deg) } }
+  @media (prefers-reduced-motion: reduce) { .tw,.box .wig, .guard, .tile.flip, .box.hop .wig { animation:none } }
+</style>
+</head>
+<body>
+<main id="page">
+  <p class="kicker" id="kicker">A SKURRIO GIFT</p>
+  <h1 id="title">You got a gift!</h1>
+  <div id="fromWrap" class="hide"><span class="from" id="from"></span></div>
+
+  <div class="stage" id="stage" aria-hidden="true">
+    <div class="shadow"></div>
+    <i class="tw" style="left:16%;top:18%"></i><i class="tw" style="left:80%;top:10%;animation-delay:.7s"></i>
+    <i class="tw" style="left:8%;top:62%;animation-delay:1.3s"></i><i class="tw" style="left:88%;top:55%;animation-delay:.4s"></i>
+    <button class="box" id="box" tabindex="-1">
+      <svg viewBox="0 0 200 210"><g class="wig">
+        <!-- bow -->
+        <ellipse cx="72" cy="40" rx="30" ry="20" transform="rotate(-25 72 40)" fill="#B6D957" stroke="#14253A" stroke-width="5"/>
+        <ellipse cx="128" cy="40" rx="30" ry="20" transform="rotate(25 128 40)" fill="#B6D957" stroke="#14253A" stroke-width="5"/>
+        <circle cx="100" cy="52" r="13" fill="#8FB33A" stroke="#14253A" stroke-width="5"/>
+        <!-- lid -->
+        <rect x="8" y="60" width="184" height="44" rx="12" fill="#C9503F" stroke="#14253A" stroke-width="5"/>
+        <rect x="88" y="62" width="24" height="40" fill="#B6D957"/>
+        <!-- body -->
+        <rect x="20" y="102" width="160" height="104" rx="14" fill="#F26B5B" stroke="#14253A" stroke-width="5"/>
+        <rect x="88" y="104" width="24" height="99" fill="#B6D957"/>
+        <circle cx="48" cy="130" r="7" fill="#fff" opacity=".4"/><circle cx="62" cy="176" r="7" fill="#fff" opacity=".4"/>
+        <circle cx="150" cy="128" r="7" fill="#fff" opacity=".4"/><circle cx="140" cy="178" r="7" fill="#fff" opacity=".4"/>
+        <line x1="20" y1="104" x2="180" y2="104" stroke="#14253A" stroke-width="5"/>
+      </g></svg>
+    </button>
+    <img class="guard hide" id="guard" src="../img/skoot-sneaky.png" alt="">
+  </div>
+
+  <p class="lead" id="lead">One game for your whole crew. Tap to unwrap it in Skurrio, and it waits on your phone until you're ready.</p>
+
+  <div class="clock hide" id="clock" role="timer" aria-live="off">
+    <div class="unit"><div class="tile" id="d">00</div><span>days</span></div>
+    <div class="unit"><div class="tile" id="h">00</div><span>hrs</span></div>
+    <div class="unit"><div class="tile" id="m">00</div><span>min</span></div>
+    <div class="unit"><div class="tile" id="s">00</div><span>sec</span></div>
+  </div>
+
+  <div class="night hide" id="night">
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="5" width="22" height="19" rx="4" fill="#F26B5B" stroke="#14253A" stroke-width="2.5"/><rect x="2" y="5" width="22" height="7" rx="3" fill="#14253A"/><circle cx="9" cy="17" r="2" fill="#fff"/><circle cx="17" cy="17" r="2" fill="#fff"/></svg>
+    <span id="nightText"></span>
+  </div>
+
+  <a id="open" class="btn go" href="skurrio://">Unwrap it in Skurrio</a>
+  <div id="get">
+    <a id="ios" class="btn store" href="https://apps.apple.com/app/id6829828823">No Skurrio yet? Get it first</a>
+    <p class="small" id="getNote">Then come back and tap your gift link again.</p>
+  </div>
+  <p class="small hide" id="android">On Android? Gifts unwrap in Skurrio on iPhone for now. Android is on its way.</p>
+
+  <p class="foot"><a href="https://skurrio.com">Skurrio.com</a></p>
+</main>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var gift = (q.get("gift") || "").toLowerCase();
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(gift)) gift = "";
+  var from = (q.get("from") || "").trim().slice(0, 40);
+  var open = q.get("open") || "", night = q.get("night") || "";
+  var openAt = /^\d{4}-\d{2}-\d{2}$/.test(open) ? new Date(open + "T00:00:00") : null;
+  var nightAt = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(night) ? new Date(night) : null;
+  var $ = function (id) { return document.getElementById(id); };
+
+  if (!gift) {
+    $("title").textContent = "Hmm, no gift here";
+    $("lead").textContent = "This link is missing a piece. Ask whoever sent it to send it again.";
+    $("open").classList.add("hide"); $("get").classList.add("hide"); $("stage").classList.add("hide");
+    return;
+  }
+
+  // The app link carries the extras, so Skurrio knows the day and the game night too.
+  var app = "skurrio://gift?id=" + gift;
+  if (from) app += "&from=" + encodeURIComponent(from);
+  if (openAt) app += "&open=" + open;
+  if (nightAt) app += "&night=" + night;
+  $("open").href = app;
+  $("smart").setAttribute("content", "app-id=6829828823, app-argument=" + app);
+
+  if (from) { $("from").textContent = "From " + from; $("fromWrap").classList.remove("hide"); }
+  if (nightAt) {
+    var day = nightAt.toLocaleDateString("en-CA", { weekday: "short", month: "short", day: "numeric" });
+    var time = nightAt.toLocaleTimeString("en-CA", { hour: "numeric", minute: "2-digit" });
+    $("nightText").textContent = "Game night: " + day + " at " + time;
+    $("night").classList.remove("hide");
+  }
+
+  var sealed = openAt && openAt > new Date();
+  if (sealed) {
+    document.title = "No peeking!";
+    $("page").classList.add("sealed");
+    $("kicker").textContent = "SEALED BY SKOOT";
+    $("title").textContent = "No peeking!";
+    var when = openAt.toLocaleDateString("en-CA", { weekday: "long", month: "long", day: "numeric" });
+    $("lead").textContent = "Skoot is guarding this one until " + when + ". Which game is it? Top secret.";
+    $("guard").classList.remove("hide");
+    $("clock").classList.remove("hide");
+    $("open").textContent = "Stash it in Skurrio";
+    $("getNote").textContent = "Then tap your gift link again. It waits in Skurrio with its countdown.";
+    var last = {};
+    var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+    var tick = function () {
+      var left = Math.max(0, Math.floor((openAt - new Date()) / 1000));
+      if (left === 0) { location.reload(); return; }
+      var parts = { d: Math.floor(left / 86400), h: Math.floor(left % 86400 / 3600), m: Math.floor(left % 3600 / 60), s: left % 60 };
+      for (var k in parts) {
+        var v = pad(parts[k]);
+        if (last[k] !== v) {
+          var t = $(k); t.textContent = v; t.classList.remove("flip"); void t.offsetWidth; t.classList.add("flip"); last[k] = v;
+        }
+      }
+      $("clock").setAttribute("aria-label", parts.d + " days, " + parts.h + " hours and " + parts.m + " minutes to go");
+    };
+    tick(); setInterval(tick, 1000);
+  }
+
+  // Tap the present: it hops (the real unwrap happens in Skurrio).
+  $("box").addEventListener("click", function () {
+    var b = $("box"); b.classList.remove("hop"); void b.offsetWidth; b.classList.add("hop");
+    if (!sealed) setTimeout(function () { location.href = app; }, 450);
+  });
+
+  var ua = navigator.userAgent || "";
+  if (/Android/i.test(ua)) {
+    $("open").classList.add("hide"); $("get").classList.add("hide"); $("android").classList.remove("hide");
+  }
+})();
+</script>
+</body>
+</html>

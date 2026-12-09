@@ -9,6 +9,14 @@
 <meta property="og:title" content="You've got game nights!">
 <meta property="og:description" content="A Skurrio gift. Tap to unwrap.">
 <meta property="og:image" content="https://join.skurrio.com/img/gift-preview.jpg">
+<meta property="og:image:width" content="720">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Skoot with a wrapped gift: You've got game nights!">
+<meta property="og:site_name" content="Skurrio">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://join.skurrio.com/gift.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -80,7 +88,7 @@
   <div id="games"></div>
   <div id="oops" class="oops hide">This gift link is missing its games. Ask whoever sent it to send it again.</div>
 
-  <p class="foot">Unwrap each one on your iPhone. It waits in Skurrio until your crew is ready.</p>
+  <p class="foot" id="foot">Unwrap each one on your iPhone. It waits in Skurrio until your crew is ready.</p>
   <p class="from" id="from"></p>
   <div class="links">
     <a class="icon" href="https://www.instagram.com/skurrio" aria-label="Follow Skurrio on Instagram">
@@ -97,6 +105,14 @@
   var clean = function (s, max) { return (s || "").replace(/[^\p{L}\p{N} ',\-&.]/gu, "").trim().slice(0, max); };
   var to = clean(p.get("to"), 40), from = clean(p.get("from"), 40);
   if (to) document.getElementById("to").textContent = "For " + to;
+  // Apple's codes have a last day to unwrap. Once unwrapped, a game never runs out.
+  var by = (p.get("by") || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (by) {
+    var day = new Date(+by[1], +by[2] - 1, +by[3]);
+    var when = day.toLocaleDateString("en-CA", { month: "long", day: "numeric", year: "numeric" });
+    document.getElementById("foot").textContent = "Unwrap each one on your iPhone by " + when +
+      ". Once unwrapped, it waits in Skurrio until your crew is ready.";
+  }
   if (from) {
     var fr = document.getElementById("from");
     fr.appendChild(document.createTextNode("Merry everything,")); fr.appendChild(document.createElement("br"));

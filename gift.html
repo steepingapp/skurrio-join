@@ -128,7 +128,7 @@
   var box = document.getElementById("games"), any = false;
   games.forEach(function (g) {
     var code = (p.get(g[0]) || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
-    if (!code && g[0] !== "gh") return;
+    if (!code) return;
     var card = document.createElement("div"); card.className = "card";
     var stripe = document.createElement("div"); stripe.className = "stripe"; stripe.style.background = g[3];
     var info = document.createElement("div"); info.className = "info";

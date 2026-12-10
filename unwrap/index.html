@@ -73,6 +73,16 @@
   .box.hop .wig { animation: hop .5s ease-out; }
   @keyframes hop { 30% { transform:translateY(-22px) rotate(-6deg) } 60% { transform:translateY(0) rotate(4deg) } }
   @media (prefers-reduced-motion: reduce) { .tw,.box .wig, .guard, .tile.flip, .box.hop .wig { animation:none } }
+
+  /* Everything a first-timer doesn't need right away, folded behind one tap. */
+  details.more { margin: 14px auto 0; max-width: 440px; }
+  details.more summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+                         color: var(--cream, #F8F5EE); font-weight: 700; font-size: 16px; border-bottom: 2px solid rgba(182,217,87,.8); }
+  details.more summary::-webkit-details-marker { display: none; }
+  details.more summary::after { content: ""; width: 8px; height: 8px; border-right: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor;
+                                transform: rotate(45deg) translateY(-2px); transition: transform .2s; }
+  details.more[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
+  details.more > div { margin-top: 12px; }
 </style>
 </head>
 <body>
@@ -105,7 +115,7 @@
     <img class="guard hide" id="guard" src="../img/skoot-sneaky.png" alt="">
   </div>
 
-  <p class="lead" id="lead">One game for your whole crew. Tap to unwrap it in Skurrio, and it waits on your phone until you're ready.</p>
+  <p class="lead" id="lead">One game for your whole crew.</p>
 
   <div class="clock hide" id="clock" role="timer" aria-live="off">
     <div class="unit"><div class="tile" id="d">00</div><span>days</span></div>
@@ -120,10 +130,13 @@
   </div>
 
   <a id="open" class="btn go" href="skurrio://">Unwrap it in Skurrio</a>
-  <div id="get">
-    <a id="ios" class="btn store" href="https://apps.apple.com/app/id6829828823">No Skurrio yet? Get it first</a>
-    <p class="small" id="getNote">Then come back and tap your gift link again.</p>
-  </div>
+  <details class="more" id="more">
+    <summary>No Skurrio yet?</summary>
+    <div id="get">
+      <a id="ios" class="btn store" href="https://apps.apple.com/app/id6829828823">Get Skurrio on the App Store</a>
+      <p class="small" id="getNote">Then tap your gift link again. It waits on your phone until you're ready.</p>
+    </div>
+  </details>
   <p class="small hide" id="android">On Android? Gifts unwrap in Skurrio on iPhone for now. Android is on its way.</p>
 
   <p class="foot"><a href="https://skurrio.com">Skurrio.com</a></p>
@@ -142,7 +155,7 @@
   if (!gift) {
     $("title").textContent = "Hmm, no gift here";
     $("lead").textContent = "This link is missing a piece. Ask whoever sent it to send it again.";
-    $("open").classList.add("hide"); $("get").classList.add("hide"); $("stage").classList.add("hide");
+    $("open").classList.add("hide"); $("more").classList.add("hide"); $("stage").classList.add("hide");
     return;
   }
 
@@ -199,7 +212,7 @@
 
   var ua = navigator.userAgent || "";
   if (/Android/i.test(ua)) {
-    $("open").classList.add("hide"); $("get").classList.add("hide"); $("android").classList.remove("hide");
+    $("open").classList.add("hide"); $("more").classList.add("hide"); $("android").classList.remove("hide");
   }
 })();
 </script>

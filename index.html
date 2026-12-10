@@ -26,6 +26,17 @@
   .hide { display:none; }
   .logo { width:140px; height:auto; }
   .tag { font-family:"Lilita One",system-ui,sans-serif; color:var(--coral); margin-top:24px; }
+
+  /* Everything a first-timer doesn't need right away, folded behind one tap. */
+  details.more { margin: 14px auto 0; max-width: 440px; }
+  details.more summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+                         color: var(--cream, #F8F5EE); font-weight: 700; font-size: 16px; border-bottom: 2px solid rgba(182,217,87,.8); }
+  details.more summary::-webkit-details-marker { display: none; }
+  details.more summary::after { content: ""; width: 8px; height: 8px; border-right: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor;
+                                transform: rotate(45deg) translateY(-2px); transition: transform .2s; }
+  details.more[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
+  details.more > div { margin-top: 12px; }
+  details.more summary { color: var(--navy); border-bottom-color: var(--coral); }
 </style>
 </head>
 <body>
@@ -37,12 +48,15 @@
 
   <a id="open" class="btn primary" href="skurrio://">Open in Skurrio</a>
 
+  <details class="more" id="more">
+  <summary>No Skurrio yet?</summary>
   <div id="get">
-    <p class="muted">Don't have Skurrio yet? Get it, then come back to this link or type the code.</p>
+    <p class="muted">Get it, then tap this link again or type the code.</p>
     <a id="ios" class="btn store" href="https://apps.apple.com/app/id6829828823">Get Skurrio on the App Store</a>
     <a id="play" class="btn store hide" href="https://play.google.com/store/apps/details?id=com.andreawilson.skurrio">Get Skurrio on Google Play</a>
     <div id="soon" class="soon"><p><strong>On Android?</strong> Skurrio is coming to Google Play very soon. For now, join on an iPhone with your team.</p></div>
   </div>
+  </details>
 
   <p class="tag">Driving each other nuts.</p>
 </main>
@@ -84,6 +98,8 @@ if (/[?&]gift=/.test(location.search)) location.replace("/unwrap/" + location.se
   var android = /Android/i.test(ua);
   var ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   if (android) {
+    // Android players need the "not yet on Google Play" note, so it starts open.
+    document.getElementById("more").open = true;
     document.getElementById("ios").classList.add("hide");
     var here = location.origin + "/?code=" + encodeURIComponent(code) + "&tried=1";
     var fallback = playLive ? PLAY : here;

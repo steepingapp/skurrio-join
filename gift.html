@@ -79,7 +79,7 @@
   <p class="to" id="to"></p>
   <h1>You've got<br>game nights!</h1>
   <img class="skoot" src="img/skoot-gift-wink.png" alt="">
-  <p class="lead">Each game covers your whole crew. Play it whenever you're all together.</p>
+  <p class="lead">Each game covers everyone playing. Play it whenever you're all together.</p>
 
   <p class="step">STEP 1</p>
   <a class="btn get" href="https://apps.apple.com/app/id6829828823">Get Skurrio on the App Store</a>
@@ -88,7 +88,7 @@
   <div id="games"></div>
   <div id="oops" class="oops hide">This gift link is missing its games. Ask whoever sent it to send it again.</div>
 
-  <p class="foot" id="foot">Unwrap each one on your iPhone. It waits in Skurrio until your crew is ready.</p>
+  <p class="foot" id="foot">Unwrap each one on your iPhone. It waits in Skurrio until everyone's ready.</p>
   <p class="from" id="from"></p>
   <div class="links">
     <a class="icon" href="https://www.instagram.com/skurrio" aria-label="Follow Skurrio on Instagram">
@@ -111,7 +111,7 @@
     var day = new Date(+by[1], +by[2] - 1, +by[3]);
     var when = day.toLocaleDateString("en-CA", { month: "long", day: "numeric", year: "numeric" });
     document.getElementById("foot").textContent = "Unwrap each one on your iPhone by " + when +
-      ". Once unwrapped, it waits in Skurrio until your crew is ready.";
+      ". Once unwrapped, it waits in Skurrio until everyone's ready.";
   }
   if (from) {
     var fr = document.getElementById("from");
